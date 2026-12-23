@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Portal Layanan Lab F41111</title>
+<meta name="claude:search" content="Prototipe portal manajemen layanan TI (IT service portal, helpdesk) untuk lab komputer Lepkom F41111. Pengguna memilih PC di ruang lab 3D, melapor gangguan atau meminta layanan, lalu memantau tiket. Ada antrean staff, SLA, inventaris, laporan, dan kelola katalog. Beranda memakai model ruang lab 3D yang bisa diputar. Ada pengumuman gangguan, rencana perubahan, catatan masalah, tanya jawab, dan jadwal perawatan. Gaya industrialis: putih, grafit, aksen oranye.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700&family=Barlow+Condensed:wght@600;700&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#16191a);--ink:light-dark(#1f2325,#edf0f1);--soft:light-dark(#566066,#a9b3b8);--line:light-dark(#c9ced1,#434b4f);--beton:light-dark(#eceff0,#262b2d);--panel:light-dark(#f4f6f6,#1f2426);--grafit:light-dark(#1f2325,#0d0f10);--org:#f26a1b;--orgbg:light-dark(#fde3d3,#4b2b18);--red:light-dark(#a3211b,#ff9486);--ok:light-dark(#2a5f46,#8fd0b0);--wood:light-dark(#8b5a3c,#6b432c);--garis:light-dark(#e3e7e8,#23282a);--titik:light-dark(#b4bbbf,#4a5357)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 Barlow,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,p{margin:0}h1,h2,h3,.big,.kpi b,.brand{font-family:"Barlow Condensed",Barlow,sans-serif}h1{font-size:clamp(36px,5vw,58px);line-height:1;font-weight:700;text-wrap:balance}h2{font-size:29px;line-height:1.1;font-weight:700}h3{font-size:22px;line-height:1.15;font-weight:600}
+a{color:var(--ink)}small,.s{font-size:14px;color:var(--soft)}.w{max-width:1360px;margin:auto;padding-inline:20px}.pg{padding-block:36px 64px}
+button,input,select,textarea{font:inherit;color:inherit}:focus-visible{outline:3px solid var(--org);outline-offset:2px}
+.b{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:8px 18px;border:1.5px solid var(--ink);border-radius:0;background:none;color:var(--ink);font-weight:600;text-decoration:none;cursor:pointer}.b.p{background:var(--org);border-color:var(--org);color:#1e1d1c}.b:hover{filter:brightness(.94)}
+input:not([type=radio],[type=checkbox]),select,textarea{width:100%;min-height:44px;padding:9px 12px;border:1.5px solid var(--line);border-radius:0;background:var(--bg)}textarea{min-height:96px;resize:vertical}label.f{display:grid;gap:6px;font-weight:600}label.f>*{font-weight:400}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}.st{display:inline-block;padding:2px 10px;border-radius:0;font-size:14px;font-weight:600;background:var(--beton);white-space:nowrap}.st.o{background:var(--orgbg)}.st.k{color:var(--ok);background:none;box-shadow:inset 0 0 0 1.5px}.st.r{color:var(--red);background:none;box-shadow:inset 0 0 0 1.5px}
+table{border-collapse:collapse;width:100%}th,td{text-align:start;vertical-align:top;padding:11px 14px 11px 0;border-bottom:1px solid var(--line)}th{font-size:14px;color:var(--soft);font-weight:600}
+@media(max-width:700px){.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0 3px 8em}.stack td::before{content:attr(data-l);float:left;width:7.5em;margin-left:-8em;color:var(--soft);font-size:14px}.stack td:empty{display:none}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+<style>
+header{background:var(--grafit);color:#fff;border-bottom:4px solid var(--org)}header .w{display:flex;flex-wrap:wrap;align-items:center;gap:4px 24px;padding-block:10px}
+.brand{color:#fff;text-decoration:none;font-weight:700;font-size:25px;line-height:1.05;margin-right:auto}.brand span{display:block;font-family:Barlow,sans-serif;font-weight:400;font-size:13px;color:#c3c7c8}
+#nav{display:flex;gap:2px;overflow-x:auto}#nav a{flex:none;color:#d9d8d3;text-decoration:none;padding:10px 12px;border-bottom:3px solid transparent;font-weight:500}#nav a[aria-current]{border-color:var(--org);color:#fff;font-weight:600}
+.role{display:flex;align-items:center;gap:8px;font-size:14px;color:#c3c7c8}.role select{width:auto;background:#fff;color:#1e1d1c;border:0;font-weight:600;font-size:16px}
+@media(max-width:1120px){#nav{order:3;width:100%}}
+#toast{position:fixed;z-index:9;left:50%;bottom:22px;transform:translateX(-50%);width:max-content;max-width:calc(100vw - 32px);background:#1e1d1c;color:#fff;border:1px solid #6f7679;padding:12px 18px;border-radius:0;font-weight:500}#toast:empty{display:none}
+footer{background:var(--grafit);color:#c3c7c8;font-size:14px}footer .w{display:flex;flex-wrap:wrap;gap:12px 40px;justify-content:space-between;align-items:center;padding-block:24px}footer p{max-width:72ch}footer .b{color:#fff;border-color:#8e9599}
+</style>
+<header><div class="w"><a class="brand" href="#beranda">Portal Layanan Lab<span>Lepkom, ruang F41111</span></a><nav id="nav" aria-label="Menu utama"></nav><label class="role">Masuk sebagai<select id="role"><option value="mhs">Mahasiswa</option><option value="staff">Staff</option></select></label></div></header>
+<style>
+.hero{background:var(--beton)}.hero .w{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,8fr);gap:20px 48px;padding-block:36px 40px;grid-template-areas:"t m" "c m";grid-template-rows:auto 1fr}.ht{grid-area:t;display:grid;gap:14px;align-content:start}.hm{grid-area:m}.hc{grid-area:c}
+.hero{background-color:var(--bg);background-image:linear-gradient(var(--garis) 2px,transparent 2px),linear-gradient(90deg,var(--garis) 2px,transparent 2px);background-size:340px 300px;border-bottom:2px solid var(--grafit)}.hero .w{grid-template-columns:minmax(0,4fr) minmax(0,9fr);gap:20px 24px}
+.r3{position:relative;height:clamp(460px,72vh,740px);background:radial-gradient(circle,var(--titik) 5px,transparent 6px) 0 0/24px 24px no-repeat,radial-gradient(circle,var(--titik) 5px,transparent 6px) 100% 0/24px 24px no-repeat,radial-gradient(circle,var(--titik) 5px,transparent 6px) 0 100%/24px 24px no-repeat}.room3d{display:block;width:100%;height:100%;touch-action:pan-y;cursor:grab}.r3 .alat{position:absolute;right:0;bottom:0;display:flex;gap:4px}.r3 .alat .b{background:var(--bg);padding:6px 12px}#tip{position:absolute;pointer-events:none;background:#1e1d1c;color:#fff;padding:5px 10px;font-size:15px;font-weight:600;white-space:nowrap;transform:translate(-50%,-150%)}
+@media(max-width:860px){.hero .w{grid-template-columns:minmax(0,1fr)}.r3{height:min(92vw,560px)}.r3 .alat{position:static;margin-top:8px;flex-wrap:wrap}.r3{height:auto}.room3d{height:min(88vw,540px)}}
+.kls{display:grid;grid-template-columns:repeat(auto-fill,minmax(218px,1fr));gap:14px}@media(max-width:520px){.kls{grid-template-columns:minmax(0,1fr)}}
+.kl{display:grid;grid-template-rows:auto auto 1fr auto;border:2px solid var(--ink);background:var(--bg);color:inherit;text-decoration:none}.kl svg{width:100%;height:112px;padding:20px;background:var(--beton);border-bottom:2px solid var(--ink)}.kl h3{padding:14px 16px 6px}.kl p{padding:0 16px 14px;font-size:16px;line-height:1.4}.kl span{padding:10px 16px;border-top:1px solid var(--line);font-size:15px;font-weight:600}.kl:hover svg,.kl:focus-visible svg{background:var(--org);color:#1e1d1c}@media(max-width:520px){.kl{grid-template-columns:96px minmax(0,1fr);grid-template-rows:auto 1fr auto}.kl svg{grid-row:1/4;height:100%;border:0;border-right:2px solid var(--ink)}}
+.dh{background:var(--beton);border-bottom:2px solid var(--grafit)}.dh .w{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:20px 48px;align-items:center;padding-block:32px 36px}.dh svg{width:clamp(110px,18vw,210px);height:auto}.dh .g{gap:14px}@media(max-width:600px){.dh .w{grid-template-columns:minmax(0,1fr)}.dh svg{display:none}}
+.cara{counter-reset:c;list-style:none;margin:0;padding:0}.cara li{counter-increment:c;display:grid;grid-template-columns:44px minmax(0,1fr);align-items:baseline;padding:12px 0;border-top:1px solid var(--line)}.cara li::before{content:counter(c);font:700 28px/1 "Barlow Condensed",sans-serif}
+.big{font-size:54px;font-weight:700;line-height:1;letter-spacing:-.03em}
+.room{background:light-dark(#eceae4,#1b1d1e);padding:14px 18px 20px;border-radius:0;display:grid;gap:12px}
+.front{display:flex;align-items:end;justify-content:space-between;font-size:13px;color:var(--soft)}.front i{font-style:normal;width:46%;text-align:center;background:light-dark(#fff,#4a3d59);border:2px solid light-dark(#3a3142,#8b7a9c);color:light-dark(#3a3142,#fff);padding:5px 2px}.front b{font-weight:500;width:20%}.front b:last-child{text-align:right}
+.rw{display:grid;grid-template-columns:1fr 1fr;gap:clamp(14px,5%,44px)}.desk{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:3px;background:linear-gradient(var(--wood),var(--wood)) bottom/100% 24px no-repeat;padding:0 5px 5px}
+.pc{border:0;background:none;padding:0;min-height:58px;cursor:pointer;display:grid;justify-items:center;align-content:end;color:#fff;font-size:13px;font-weight:600;line-height:18px}
+.pc u{display:grid;place-items:center;text-decoration:none;width:min(46px,94%);height:32px;border:3px solid light-dark(#1b1c1d,#8e9599);border-radius:3px;background:light-dark(#f3f2ee,#c9ccca);color:#1b1720;font-size:16px;font-weight:700;margin-bottom:3px;transition:transform .15s}.pc.lapor u{background:var(--org)}.pc.rusak u{background:#1b1720;color:#ff9d9d}.pc:hover u{transform:translateY(-3px)}.pc[aria-pressed=true] u{outline:3px solid var(--org);outline-offset:2px}
+.hc .card{border:2px solid var(--ink)}.key{display:flex;flex-wrap:wrap;gap:6px 20px;font-size:14px;margin-top:12px}
+.card{background:var(--bg);padding:18px 20px;border-radius:0;display:grid;gap:12px}
+@media(max-width:860px){.hero .w{grid-template-columns:minmax(0,1fr);grid-template-areas:"t" "m" "c";grid-template-rows:none;padding-block:26px 30px}.room{padding:12px 8px 14px}}
+.sess{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px}.sess div{padding:12px;background:var(--beton)}.sess .now{background:var(--org)!important;color:#1e1d1c}.sess b{display:block}@media(max-width:700px){.sess{grid-template-columns:minmax(0,1fr)}.sess div{display:flex;justify-content:space-between}}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:36px 56px}.side{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:36px 56px;align-items:start}@media(max-width:860px){.two,.side{grid-template-columns:minmax(0,1fr)}}
+.sec{display:grid;gap:18px;margin-top:48px}.g{display:grid;gap:18px;align-content:start}.g8{display:grid;gap:6px}
+.svc{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 16px;padding:15px 0;border-top:1px solid var(--line);text-decoration:none;color:inherit}.svc:hover h3{text-decoration:underline}.svc p{grid-column:1;color:var(--soft);font-size:15px}.svc span{grid-area:1/2/3/3;align-self:center;font-size:14px;text-align:end;font-weight:600}
+.out{background:var(--panel);padding:16px 20px;border-left:0}
+dl{display:grid;grid-template-columns:9em minmax(0,1fr);gap:10px 16px;margin:0}dt{color:var(--soft);font-size:15px}dd{margin:0}
+fieldset{border:0;padding:0;margin:0;display:grid;gap:6px}legend{font-weight:600;padding:0;margin-bottom:6px}.op{display:flex;gap:10px;align-items:center;min-height:44px;padding:6px 12px;border:1.5px solid var(--line);border-radius:0;cursor:pointer}.op:has(:checked){border-color:var(--ink);background:var(--beton)}input[type=radio],input[type=checkbox]{width:20px;height:20px;accent-color:#f26a1b;flex:none}
+.steps{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:4px;margin:0;padding:0;list-style:none;font-size:14px}.steps li{border-top:8px solid var(--line);padding-top:6px;color:var(--soft)}.steps .d{border-color:var(--ink);color:var(--ink)}.steps .c{border-color:var(--org);color:var(--ink);font-weight:700}
+.log{list-style:none;margin:0;padding:0}.log li{padding:12px 0;border-top:1px solid var(--line)}
+.kpi{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:24px;background:var(--beton);padding:24px}.kpi b{display:block;font-size:38px;line-height:1.1;letter-spacing:-.02em}
+.bar{display:grid;grid-template-columns:minmax(0,13em) minmax(0,1fr) 3em;gap:12px;align-items:center;padding:6px 0}.bar i{display:block;height:18px;background:light-dark(#6f7679,#8e9599);min-width:2px}.bar.hi i{background:var(--org)}@media(max-width:600px){.bar{grid-template-columns:minmax(0,1fr) 2.5em}.bar span{grid-column:1/3;margin-bottom:-8px}}
+.photo{width:100%;display:block;aspect-ratio:16/8;object-fit:cover;object-position:50% 80%}
+.chips{display:flex;flex-wrap:wrap;gap:6px}.chips button{min-height:44px;padding:6px 14px;border:1.5px solid var(--line);background:none;border-radius:0;cursor:pointer;font-weight:500}.chips [aria-pressed=true]{background:var(--grafit);border-color:var(--grafit);color:#fff}
+.late{color:var(--red);font-weight:600}.stars button{border:0;background:none;font-size:32px;line-height:1;width:44px;height:44px;cursor:pointer;color:var(--org)}
+dialog{border:0;border-radius:0;padding:24px;width:min(560px,calc(100vw - 32px));background:var(--bg);color:var(--ink)}dialog::backdrop{background:#0b0c0db8}
+#pita>div{background:var(--orgbg);border-bottom:2px solid var(--org)}#pita>.info{background:var(--beton);border-color:var(--ink)}#pita .w{display:flex;flex-wrap:wrap;gap:4px 16px;padding-block:12px;align-items:center}#pita p{flex:1 1 300px}
+.sub{display:flex;gap:4px;overflow-x:auto;border-bottom:2px solid var(--ink);margin-bottom:32px}.sub a{flex:none;padding:11px 16px;text-decoration:none;font-weight:600;color:var(--soft)}.sub a[aria-current]{background:var(--ink);color:var(--bg)}
+.awas{background:var(--orgbg);border:2px solid var(--org);padding:16px 18px;display:grid;gap:10px}.kotak{border:2px solid var(--ink);padding:20px;display:grid;gap:12px;align-content:start}
+.duo{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}.ab{display:flex;gap:8px;flex-wrap:wrap}td .b{min-height:40px;padding:5px 14px}
+details{border-top:1px solid var(--line)}details:last-of-type{border-bottom:1px solid var(--line)}summary{cursor:pointer;padding:15px 0;font:600 21px/1.25 "Barlow Condensed",sans-serif}details>div{padding:0 0 18px;display:grid;gap:12px;max-width:70ch}
+</style>
+<div id="pita" aria-live="polite"></div>
+<main id="main" tabindex="-1" style="outline:0"><div class="hero"><div class="w"><div class="ht"><h1>Tunjuk PC yang bermasalah, staff yang menangani</h1><p>Memuat ruang lab…</p></div></div></div></main>
+<dialog id="dlg"></dialog><div id="toast" role="status"></div>
+<footer><div class="w"><p>Prototipe tugas Manajemen Layanan Teknologi Informasi, Tim 3 Kelompok RIPA. Bukan situs resmi Lepkom. Fakta lab dari survei 16 Oktober 2026. Tiket, nomor PC yang rusak, dan letak barang di model 3D adalah perkiraan.</p><button class="b" data-a="reset">Atur ulang data demo</button></div></footer>
+<script src="three.min.js"></script>
+<script src="room3d.js"></script>
+<script src="app.js"></script>
+<script src="itsm.js"></script></body></html>
